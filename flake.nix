@@ -14,6 +14,11 @@
           allowUnfree = true;
           cudaSupport = true;
         };
+        overlays = [
+          (final: prev: {
+            opencv4 = prev.opencv4.override { enableCuda = false; };
+          })
+        ];
       };
 
       transcribe = pkgs.writeShellScriptBin "transcribe" ''
